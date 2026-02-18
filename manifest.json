@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "PR Code Review AI",
+  "version": "1.0.2",
+  "description": "Automated AI-powered code review for GitHub Pull Requests",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://*.github.com/*",
+    "https://git.corp.adobe.com/*",
+    "https://*.corp.adobe.com/*"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "PR Code Review AI - Click to open review panel"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*/pull/*",
+        "https://*.github.com/*/pull/*",
+        "https://git.corp.adobe.com/*/pull/*",
+        "https://*.corp.adobe.com/*/pull/*"
+      ],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
